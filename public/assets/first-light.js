@@ -351,6 +351,12 @@ video.addEventListener('ended',()=>{if(native&&active){progress=1;stop()}})
 video.addEventListener('error',()=>{if(native){native=false;time=progress;stamp=performance.now();fallback();queue()}})
 function show(p){
  const showing=p<1
+ if(showing&&native&&document.body.classList.contains('film-active')&&!video.hidden){
+  if(p>.79||video.style.opacity!=='1')video.style.opacity=String(1-ease((p-.798)/.16))
+  if(p>.81||chapter.style.opacity!=='0')chapter.style.opacity=String(ease((p-.82)/.18))
+  bar.style.transform='scaleX('+p+')'
+  return
+ }
  const focus=controls.contains(document.activeElement)
  document.body.classList.toggle('film-active',showing)
  canvas.hidden=controls.hidden=!showing
